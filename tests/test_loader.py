@@ -20,7 +20,7 @@ cases:
         load_suite(path)
 
 
-@pytest.mark.parametrize("value", ["0", "-1", ".inf", "-.inf", ".nan"])
+@pytest.mark.parametrize("value", ["0", "-1", ".inf", "-.inf", ".nan", "true", "false"])
 def test_provider_timeout_requires_positive_finite_seconds(tmp_path, value):
     path = _write(tmp_path / "tests.yaml", f"""
 prompt: go
@@ -49,8 +49,8 @@ cases:
     assert load_suite(path).provider.timeout == expected
 
 
-@pytest.mark.parametrize("value", [".nan", ".inf", "-.inf", "'not-a-number'"])
-def test_provider_temperature_rejects_non_finite_values(tmp_path, value):
+@pytest.mark.parametrize("value", [".nan", ".inf", "-.inf", "'not-a-number'", "true", "false"])
+def test_provider_temperature_requires_finite_number(tmp_path, value):
     path = _write(tmp_path / "tests.yaml", f"""
 prompt: go
 provider: {{name: mock, temperature: {value}}}

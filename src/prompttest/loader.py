@@ -234,6 +234,8 @@ def _load_provider(raw: Any, path: Path) -> ProviderConfig:
 
     temperature = raw.get("temperature", 0.0)
     try:
+        if isinstance(temperature, bool):
+            raise TypeError
         temperature = float(temperature)
     except (TypeError, ValueError, OverflowError) as exc:
         raise SuiteLoadError(
@@ -244,6 +246,8 @@ def _load_provider(raw: Any, path: Path) -> ProviderConfig:
 
     timeout = raw.get("timeout", 30.0)
     try:
+        if isinstance(timeout, bool):
+            raise TypeError
         timeout = float(timeout)
     except (TypeError, ValueError, OverflowError) as exc:
         raise SuiteLoadError(
